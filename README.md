@@ -2,6 +2,7 @@
 
 # Optional
 
+[![CI](https://github.com/Shikaree68/Optional/actions/workflows/ci.yml/badge.svg)](https://github.com/Shikaree68/Optional/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
 Собственная реализация `std::optional` на C++17: значение хранится в

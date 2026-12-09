@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: ${{ matrix.cxx }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Build and run tests
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          $CXX -std=c++17 -O2 -Wall -Wextra -pedantic main.cpp -o optional_tests
+          ./optional_tests
+
+  sanitizers:
+    name: ASan + UBSan
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Build and run tests
+        run: |
+          g++ -std=c++17 -g -O1 -fno-omit-frame-pointer \
+            -fsanitize=address,undefined main.cpp -o optional_tests
+          ./optional_tests
